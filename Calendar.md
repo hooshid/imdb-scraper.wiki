@@ -22,7 +22,7 @@ The method accepts a single argument, an associative array `$params`. This array
 
 | Parameter                 | Type   | Default   | Description                                                                                 |
 |---------------------------|--------|-----------|---------------------------------------------------------------------------------------------|
-| `type`                    | string | `"MOVIE"` | Defines the type of content. Possible values: `"MOVIE"`, `"TV_SERIES"`, `"TV_EPISODE"`.     |
+| `type`                    | string | `"MOVIE"` | Defines the type of content. Possible values: `"MOVIE"`, `"TV"`, `"TV_EPISODE"`.     |
 | `region`                  | string | `"US"`    | The region for which to retrieve data (e.g., `"US"`, `"UK"`).                               |
 | `disablePopularityFilter` | string | `"true"`  | This defines if disablePopularityFilter is set or not, set to false shows all releases, true only returns popular releases so less results within the given date span                               |
 | `startDateOverride`       | int    | `0`       | Days from today for the start of the date range (e.g., `0` for today).                      |
@@ -36,7 +36,7 @@ $result = $this->comingSoon();
 
 // Fetch TV series releasing in the UK within the next 30 days
 $result = $this->comingSoon([
-    'type' => 'TV_SERIES',
+    'type' => 'TV',
     'region' => 'UK',
     'startDateOverride' => 0,
     'endDateOverride' => 30
@@ -56,7 +56,7 @@ The method returns an array of upcoming Movies, TV series or TV Episodes. Each e
 | `releaseDate` | array    | The release date, containing day, month, and year.                |
 | `genres`      | string[] | An array of genres associated with the content.                   |
 | `cast`        | string[] | An array of cast member names.                                    |
-| `photo`       | string[] | An array of URL to the primary image or poster of the content.    |
+| `imageUrl`    | string[] | An array of URL to the primary image or poster of the content.    |
 
 #### Example Return
 
@@ -72,7 +72,7 @@ The method returns an array of upcoming Movies, TV series or TV Episodes. Each e
         ],
         "genres" => ["Action", "Adventure"],
         "cast" => ["Actor One", "Actor Two"],
-        "imgUrl" => "https://example.com/image.jpg"
+        "imageUrl" => "https://example.com/image.jpg"
     ],
     // More entries...
 ]
