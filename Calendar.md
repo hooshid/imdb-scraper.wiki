@@ -6,7 +6,7 @@ Calendar class get information of upcoming releases like IMDb displays on their 
 
 # `comingSoon` Method Documentation
 
-This method fetches information about upcoming movies or TV series based on specified parameters such as type, region, and date range. It returns a structured array containing details like the title, release date, genres, cast, and image URLs.
+This method fetches information about upcoming movies, TV series or TV Episodes based on specified parameters such as type, region, and date range. It returns a structured array containing details like the title, release date, genres, cast, and image URLs.
 
 ---
 
