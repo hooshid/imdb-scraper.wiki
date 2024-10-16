@@ -20,12 +20,13 @@ public function comingSoon(array $params = []): array
 
 The method accepts a single argument, an associative array `$params`. This array allows users to customize the query.
 
-| Parameter           | Type   | Default   | Description                                                                                 |
-|---------------------|--------|-----------|---------------------------------------------------------------------------------------------|
-| `type`              | string | `"MOVIE"` | Defines the type of content. Possible values: `"MOVIE"`, `"TV_SERIES"`, `"TV_EPISODE"`.     |
-| `region`            | string | `"US"`    | The region for which to retrieve data (e.g., `"US"`, `"UK"`).                               |
-| `startDateOverride` | int    | `0`       | Days from today for the start of the date range (e.g., `0` for today).                      |
-| `endDateOverride`   | int    | `90`      | Days from today for the end of the date range (e.g., `90` for 90 days out).                 |
+| Parameter                 | Type   | Default   | Description                                                                                 |
+|---------------------------|--------|-----------|---------------------------------------------------------------------------------------------|
+| `type`                    | string | `"MOVIE"` | Defines the type of content. Possible values: `"MOVIE"`, `"TV_SERIES"`, `"TV_EPISODE"`.     |
+| `region`                  | string | `"US"`    | The region for which to retrieve data (e.g., `"US"`, `"UK"`).                               |
+| `disablePopularityFilter` | string | `"true"`  | This defines if disablePopularityFilter is set or not, set to false shows all releases, true only returns popular releases so less results within the given date span                               |
+| `startDateOverride`       | int    | `0`       | Days from today for the start of the date range (e.g., `0` for today).                      |
+| `endDateOverride`         | int    | `90`      | Days from today for the end of the date range (e.g., `90` for 90 days out).                 |
 
 ### Example Usage
 
