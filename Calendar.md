@@ -66,7 +66,7 @@ The method returns an array of upcoming Movies, TV series or TV Episodes. Each e
         "title" => "Upcoming Movie",
         "releaseDate" => [
             "day" => 12,
-            "mon" => 6,
+            "month" => 6,
             "year" => 2024
         ],
         "genres" => ["Action", "Adventure"],
