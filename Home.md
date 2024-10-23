@@ -29,7 +29,7 @@ Configuration is done by the `\Hooshid\ImdbScraper\Base\Config` class.
 You can alter the config by creating the object, modifying its properties then passing it to the constructor for imdb.
 
 ```php
-$config = new \Hooshid\ImdbScraper\Base\Old\Config();
+$config = new \Hooshid\ImdbScraper\Base\Config();
 $config->language = 'de-DE';
 $title = new \Hooshid\ImdbScraper\Title(335266, $config);
 echo $title->title(); // Lost in Translation - Zwischen den Welten
