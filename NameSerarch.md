@@ -42,15 +42,15 @@ $searchResults = $nameSearch->search($params);
 
 - Returns an **array** of search results, where each record includes the following details:
 
-  | Key       | Type   | Description                                                                              |
-  |-----------|--------|------------------------------------------------------------------------------------------|
-  | `index`   | int    | The index of the result in the list (starts from 1).                                     |
-  | `id`      | string | The IMDb ID of the person (starts with `nm`).                                            |
-  | `url`     | string | Full IMDb URL of the person.                                                             |
-  | `name`    | string | The name of the person.                                                                  |
-  | `imageUrl`| string | URL of the person's image (if available).                                                |
-  | `job`     | string | Primary profession(s) of the person (e.g., Actor, Director, Writer).                     |
-  | `bio`     | string | Biography of the person.                                                                 |
+  | Key           | Type   | Description                                                                              |
+  |---------------|--------|------------------------------------------------------------------------------------------|
+  | `index`       | int    | The index of the result in the list (starts from 1).                                     |
+  | `id`          | string | The IMDb ID of the person (starts with `nm`).                                            |
+  | `url`         | string | Full IMDb URL of the person.                                                             |
+  | `name`        | string | The name of the person.                                                                  |
+  | `imageUrl`    | string | URL of the person's image (if available).                                                |
+  | `professions` | array  | Primary profession(s) of the person (e.g., Actor, Director, Writer).                     |
+  | `bio`         | string | Biography of the person.                                                                 |
 
 #### Example Return
 
@@ -62,7 +62,7 @@ $searchResults = $nameSearch->search($params);
     'url' => 'https://www.imdb.com/name/nm0000123',
     'name' => 'John Doe',
     'imageUrl' => 'https://image.tmdb.org/t/p/original/example.jpg',
-    'job' => 'Actor, Producer',
+    'professions' => ['Actor', 'Producer'],
     'bio' => 'John Doe is a well-known actor and producer...',
   ],
   // More records...
