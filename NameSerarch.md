@@ -12,15 +12,19 @@ Performs an advanced search based on the input parameters and returns an array o
 
 - **`params`** (array): The input parameters for the search. The array supports the following keys:
 
-  | Key              | Type   | Description                                                                                     |
-  |------------------|--------|-------------------------------------------------------------------------------------------------|
-  | `name`           | string | The name to search for. Can be an empty string to search without a name filter.                 |
-  | `birthMonthDay`  | string | Birthdate in `MM-DD` format, with 2 digits for the month and day (e.g., `01-15`).               |
-  | `gender`         | string | Gender filter. Can be one of `MALE`, `FEMALE`, `NON_BINARY`, `OTHER`.                           |
-  | `adult`          | string | Explicit content filter. Can be `EXCLUDE_ADULT` or `INCLUDE_ADULT`.                             |
-  | `limit`          | int    | The number of records to return. Default is `50`.                                               |
-  | `sortBy`         | string | Sorting criteria. Can be `POPULARITY`, `NAME`, `BIRTH_DATE`, or `DEATH_DATE`.                   |
-  | `sortOrder`      | string | Sorting order. Can be `ASC` for ascending or `DESC` for descending.                             |
+  | Key                    | Type   | Description                                                                                     |
+  |------------------------|--------|-------------------------------------------------------------------------------------------------|
+  | `name`                 | string | The name to search for. Can be an empty string to search without a name filter.                 |
+  | `birthMonthDay`        | string | Birthdate in `MM-DD` format, with 2 digits for the month and day (e.g., `01-15`).               |
+  | `birthDateRangeStart`  | string | Birthdate search start                                                                          |
+  | `birthDateRangeEnd`    | string | Birthdate search end                                                                            |
+  | `deathDateRangeStart`  | string | Deathdate search start                                                                          |
+  | `deathDateRangeEnd`    | string | Deathdate search end                                                                          |
+  | `gender`               | string | Gender filter. Can be one of `MALE`, `FEMALE`, `NON_BINARY`, `OTHER`.                           |
+  | `adult`                | string | Explicit content filter. Can be `EXCLUDE_ADULT` or `INCLUDE_ADULT`.                             |
+  | `limit`                | int    | The number of records to return. Default is `50`.                                               |
+  | `sortBy`               | string | Sorting criteria. Can be `POPULARITY`, `NAME`, `BIRTH_DATE`, or `DEATH_DATE`.                   |
+  | `sortOrder`            | string | Sorting order. Can be `ASC` for ascending or `DESC` for descending.                             |
 
 #### Example
 
