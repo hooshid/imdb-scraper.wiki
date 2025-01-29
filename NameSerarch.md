@@ -19,7 +19,8 @@ Performs an advanced search based on the input parameters and returns an array o
   | `birthDateRangeStart`  | string | Birthdate search start                                                                          |
   | `birthDateRangeEnd`    | string | Birthdate search end                                                                            |
   | `deathDateRangeStart`  | string | Deathdate search start                                                                          |
-  | `deathDateRangeEnd`    | string | Deathdate search end                                                                          |
+  | `deathDateRangeEnd`    | string | Deathdate search end                                                                            |
+  | `birthPlace`           | string | birthPlace (like Amesterdam)                                                                    |
   | `gender`               | string | Gender filter. Can be one of `MALE`, `FEMALE`, `NON_BINARY`, `OTHER`.                           |
   | `adult`                | string | Explicit content filter. Can be `EXCLUDE_ADULT` or `INCLUDE_ADULT`.                             |
   | `limit`                | int    | The number of records to return. Default is `50`.                                               |
