@@ -44,14 +44,18 @@ This will return an array of the latest 5 movie news articles:
   // ...
 ]
 ```
-## Valid Categories
+
+## 📁 Supported Categories
 The `newsList` method only accepts the following category types:
 
-* MOVIE
-* TV
-* CELEBRITY
-* TOP
-* INDIE
+Constant | Description
+-- | --
+MOVIE | Movie-related news
+TV | TV news
+CELEBRITY | Celebrity news
+TOP | Top news
+INDIE | Indie-related news
+
 
 Using an invalid type will result in an `InvalidArgumentException`.
 
