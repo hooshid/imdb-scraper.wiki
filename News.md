@@ -55,6 +55,6 @@ The `newsList` method only accepts the following category types:
 
 Using an invalid type will result in an `InvalidArgumentException`.
 
-## Exceptions
+## ⚠️ Exceptions
 * `InvalidArgumentException `— Thrown if the provided category is not one of the allowed types.
 * `Exception `— Thrown if the GraphQL query fails.
