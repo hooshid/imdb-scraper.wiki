@@ -1,4 +1,4 @@
-# `News` Class
+# News Class
 The `News` class allows you to retrieve the latest news articles from IMDb based on a specified category. It uses GraphQL to fetch structured data and returns simplified information such as title, author, date, source, content, and image details.
 
 ## Methods
@@ -45,7 +45,7 @@ This will return an array of the latest 5 movie news articles:
 ]
 ```
 
-## 📁 Supported Categories
+## Supported Categories
 The `newsList` method only accepts the following category types:
 
 Constant | Description
@@ -56,9 +56,8 @@ CELEBRITY | Celebrity news
 TOP | Top news
 INDIE | Indie-related news
 
-
 Using an invalid type will result in an `InvalidArgumentException`.
 
-## ⚠️ Exceptions
+## Exceptions
 * `InvalidArgumentException `— Thrown if the provided category is not one of the allowed types.
 * `Exception `— Thrown if the GraphQL query fails.
