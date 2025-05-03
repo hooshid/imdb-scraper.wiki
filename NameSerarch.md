@@ -1,8 +1,8 @@
-# NameSearch Class Documentation
+# NameSearch Class
 
-The `NameSearch` class extends the `Base` class and provides functionality to perform advanced name searches using various parameters such as name, birth date, gender, etc. The class allows users to query and retrieve name records, along with additional details such as bio, image, and professions.
+The `NameSearch` class provides functionality to perform advanced name searches using various parameters such as name, birth date, gender, etc. The class allows users to query and retrieve name records, along with additional details such as bio, image, and professions.
 
-## Public Method
+## Methods
 
 ### `search(array $params = []): array`
 
@@ -47,15 +47,16 @@ $searchResults = $nameSearch->search($params);
 
 - Returns an **array** of search results, where each record includes the following details:
 
-  | Key           | Type   | Description                                                                              |
-  |---------------|--------|------------------------------------------------------------------------------------------|
-  | `index`       | int    | The index of the result in the list (starts from 1).                                     |
-  | `id`          | string | The IMDb ID of the person (starts with `nm`).                                            |
-  | `url`         | string | Full IMDb URL of the person.                                                             |
-  | `name`        | string | The name of the person.                                                                  |
-  | `imageUrl`    | string | URL of the person's image (if available).                                                |
-  | `professions` | array  | Primary profession(s) of the person (e.g., Actor, Director, Writer).                     |
-  | `bio`         | string | Biography of the person.                                                                 |
+Key | Type | Description
+-- | -- | --
+`index` | int | The index of the result in the list (starts from 1).
+`id` | string | The IMDb ID of the person (starts with `nm`).
+`url` | string | Full IMDb URL of the person.
+`name` | string | The name of the person.
+`image` | array | URL, width and height of the person's image (if available).
+`professions` | array | Primary profession(s) of the person (e.g., Actor, Director, Writer).
+`bio` | string | Biography of the person.
+`known_for` | array | 5 Titles of Person which is known for it
 
 #### Example Return
 
@@ -66,9 +67,22 @@ $searchResults = $nameSearch->search($params);
     'id' => 'nm0000123',
     'url' => 'https://www.imdb.com/name/nm0000123',
     'name' => 'John Doe',
-    'imageUrl' => 'https://image.tmdb.org/t/p/original/example.jpg',
+    'image' => {
+      'url': "https://m.media-amazon.com/images/M/MV5BZWY5NGU0NmUtNTQ5YS00ZDA2LWFlZTktNGJjMTYwMzJkZmMzXkEyXkFqcGc@._V1_.jpg",
+      'width': 3000,
+      'height': 1993
+    },
     'professions' => ['Actor', 'Producer'],
     'bio' => 'John Doe is a well-known actor and producer...',
+    'known_for' => [
+        {
+          'id': "tt6263850",
+          'title': "Deadpool & Wolverine",
+          'year': 2024,
+          'endYear': null
+        },
+        // ...
+    ]
   ],
   // More records...
 ]
