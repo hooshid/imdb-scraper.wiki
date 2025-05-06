@@ -10,20 +10,22 @@ This method performs an advanced title search based on the parameters provided. 
 
 ### Parameters
 
-| Parameter       | Type   | Description                                                                                                                   | Example                                    |
-|-----------------|--------|-------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------|
-| `searchTerm`    | string | Search term for title text.                                                                                                    | `"Inception"`                              |
-| `types`         | string | A comma-separated list of title type IDs.                                                                                      | `"movie,tvSeries"`                         |
-| `genres`        | string | A comma-separated list of genre IDs.                                                                                           | `"Action,Drama"`                           |
-| `creditId`      | string | IMDb name ID for searching based on credited names (works only with nameID).                                                   | `"nm0001228"` (Peter Fonda)                |
-| `startDate`     | string | Search for titles released from this date onward (ISO format).                                                                 | `"1975-01-01"`                             |
-| `endDate`       | string | Search for titles released until this date (ISO format). If both dates are provided, searches within the date span.            | `"2020-12-31"`                             |
-| `countries`     | string | A comma-separated list of ISO 3166 country codes.                                                                              | `"US,DE"`                                  |
-| `languages`     | string | A comma-separated list of ISO 639 language codes.                                                                              | `"en,de"`                                  |
-| `adult`         | string | Filter explicit content. Accepts `INCLUDE_ADULT` or `EXCLUDE_ADULT`. Default is `EXCLUDE_ADULT`.                               | `"EXCLUDE_ADULT"`                          |
-| `limit`         | int    | Limit the number of results. Default is `50`.                                                                                  | `100`                                      |
-| `sortBy`        | string | Sort results by one of the available sorting options (see below). Default is `POPULARITY`.                                      | `"BOX_OFFICE_GROSS_DOMESTIC"`              |
-| `sortOrder`     | string | Sort order. Accepts `ASC` (ascending) or `DESC` (descending). Default is `ASC`.                                                | `"DESC"`                                   |
+Parameter | Type | Description | Example
+-|--|-|-
+`searchTerm` | string | Search term for title text. | `"Inception"`
+`types` | string | A comma-separated list of title type IDs. | `"movie,tvSeries"`
+`genres` | string | A comma-separated list of genre IDs. | `"Action,Drama"`
+`creditId` | string | IMDb name ID for searching based on credited names (works only with nameID). | `"nm0001228"` (Peter Fonda)
+`startDate` | string | Search for titles released from this date onward (ISO format). | `"1975-01-01"`
+`endDate` | string | Search for titles released until this date (ISO format). If both dates are provided, searches within the date span. | `"2020-12-31"`
+`countries` | string | A comma-separated list of ISO 3166 country codes. | `"US,DE"`
+`languages` | string | A comma-separated list of ISO 639 language codes. | `"en,de"`
+`companies` | string | A comma-separated list companies name. | `"mgm,paramount"`
+`keywords` | string | A comma-separated list keywords. | `"Gold"`
+`adult` | string | Filter explicit content. Accepts `INCLUDE_ADULT` or `EXCLUDE_ADULT`. Default is `EXCLUDE_ADULT`. | `"EXCLUDE_ADULT"`
+`limit` | int | Limit the number of results. Default is `50`. | `100`
+`sortBy` | string | Sort results by one of the available sorting options (see below). Default is `POPULARITY`. | `"BOX_OFFICE_GROSS_DOMESTIC"`
+`sortOrder` | string | Sort order. Accepts `ASC` (ascending) or `DESC` (descending). Default is `ASC`. | `"DESC"`
 
 ### Title Type IDs
 
