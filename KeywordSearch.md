@@ -2,6 +2,9 @@
 
 The `KeywordSearch` class provides functionality to search for keywords on IMDb and retrieve associated metadata. It returns matching keywords along with their IMDb identifiers and title associations.
 
+Results will be just like IMDb is doing on their keyword search page:
+https://www.imdb.com/find/?s=kw&q=gold
+
 ## search()
 
 ### Method Documentation
