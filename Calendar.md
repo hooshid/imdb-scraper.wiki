@@ -1,93 +1,100 @@
-This describes the working of Calendar class with description of the used method comingSoon() and what data it returns
+# Calendar Class
 
-Calendar class get information of upcoming releases like IMDb displays on their calendar page: https://www.imdb.com/calendar/ It returns a array of titles found within the given date span with a (possible?) limit of 100 titles.
+The `Calendar` class provides access to upcoming movie and TV release information from IMDb.
+https://www.imdb.com/calendar/
+## comingSoon()
 
+### Method Documentation
+Retrieves a list of upcoming movie and TV releases with details including release dates, genres, and cast members. Results can be filtered by content type and region.
 
-
-# `comingSoon` Method Documentation
-
-This method fetches information about upcoming movies, TV series or TV Episodes based on specified parameters such as type, region, and date range. It returns a structured array containing details like the title, release date, genres, cast, and image URLs.
-
----
-
-## Method Signature
-
+### Method Signature
 ```php
 public function comingSoon(array $params = []): array
 ```
 
 ### Parameters
 
-The method accepts a single argument, an associative array `$params`. This array allows users to customize the query.
+|Parameter|Type|Default|Required|Description|
+|---|---|---|---|---|
+|type|string|MOVIE|NO|Content type (MOVIE, TV, TV_EPISODE)|
+|region|string|US|NO|Region code (e.g. US, UK)|
+|disablePopularityFilter|string|true|NO|Whether to disable popularity filter|
+|startDateOverride|int|0|NO|Days from today for start date|
+|endDateOverride|int|90|NO|Days from today for end date|
 
-| Parameter                 | Type   | Default   | Description                                                                                 |
-|---------------------------|--------|-----------|---------------------------------------------------------------------------------------------|
-| `type`                    | string | `"MOVIE"` | Defines the type of content. Possible values: `"MOVIE"`, `"TV"`, `"TV_EPISODE"`.     |
-| `region`                  | string | `"US"`    | The region for which to retrieve data (e.g., `"US"`, `"UK"`).                               |
-| `disablePopularityFilter` | string | `"true"`  | This defines if disablePopularityFilter is set or not, set to false shows all releases, true only returns popular releases so less results within the given date span                               |
-| `startDateOverride`       | int    | `0`       | Days from today for the start of the date range (e.g., `0` for today).                      |
-| `endDateOverride`         | int    | `90`      | Days from today for the end of the date range (e.g., `90` for 90 days out).                 |
+#### Valid type Values
+- MOVIE: Feature films
+- TV: Television shows  
+- TV_EPISODE: Individual TV episodes
 
 ### Example Usage
-
 ```php
-// Fetch movies releasing in the US within the next 90 days (default behavior)
-$result = $this->comingSoon();
+$calendar = new \Hooshid\ImdbScraper\Calendar();
 
-// Fetch TV series releasing in the UK within the next 30 days
-$result = $this->comingSoon([
+// Get upcoming movies
+$movies = $calendar->comingSoon();
+
+// Get upcoming TV shows in UK
+$tvShows = $calendar->comingSoon([
     'type' => 'TV',
-    'region' => 'UK',
-    'startDateOverride' => 0,
+    'region' => 'UK'
+]);
+
+// Get releases for next 30 days
+$nextMonth = $calendar->comingSoon([
     'endDateOverride' => 30
 ]);
 ```
 
----
-
 ### Return Value
 
-The method returns an array of upcoming Movies, TV series or TV Episodes. Each entry in the array is an associative array with the following structure:
+|Key|Type|Description|
+|---|---|---|
+|id|string|IMDb title ID|
+|title|string|Title name|
+|release_date|string|Release date (YYYY-MM-DD)|
+|genres|string[]|Array of genre names|
+|cast|string[]|Array of principal cast members|
+|image|array\|null|Primary image data|
+|image.url|string|Image URL|
+|image.width|int|Image width in pixels|
+|image.height|int|Image height in pixels|
 
-| Key           | Type     | Description                                                       |
-|---------------|----------|-------------------------------------------------------------------|
-| `id`          | string   | The IMDb ID of the content.                                       |
-| `title`       | string   | The title of the content.                                         |
-| `releaseDate` | array    | The release date, containing day, month, and year.                |
-| `genres`      | string[] | An array of genres associated with the content.                   |
-| `cast`        | string[] | An array of cast member names.                                    |
-| `imageUrl`    | string[] | An array of URL to the primary image or poster of the content.    |
-
-#### Example Return
-
+### Example Return
 ```php
 [
-    [
-        "id" => "tt1234567",
-        "title" => "Upcoming Movie",
-        "releaseDate" => [
-            "day" => 12,
-            "month" => 6,
-            "year" => 2024
+    {
+        "id": "tt16311594",
+        "title": "F1: The Movie",
+        "release_date": "2025-06-27",
+        "genres": [
+            "Action",
+            "Drama", 
+            "Sport"
         ],
-        "genres" => ["Action", "Adventure"],
-        "cast" => ["Actor One", "Actor Two"],
-        "imageUrl" => "https://example.com/image.jpg"
-    ],
-    // More entries...
+        "cast": [
+            "Brad Pitt",
+            "Damson Idris"
+        ],
+        "image": {
+            "url": "https://m.media-amazon.com/images/M/MV5BOWRiOThkM2YtYzI4NS00OWViLTk0ODMtMjNlNDYyZWQ3MzNjXkEyXkFqcGc@._V1_.jpg",
+            "width": 1638,
+            "height": 2048
+        }
+    }
 ]
 ```
 
----
-
 ### Error Handling
-
-If no valid results are found (e.g., if content lacks an IMDb ID or title), those entries are skipped.
-
----
+- Returns empty array if:
+  - Invalid type parameter provided
+  - No upcoming releases found
+  - API returns invalid data structure
+- Throws Exception on API request failure
 
 ### Notes
-
-1. **Default Values**: If no `$params` are provided, the method defaults to returning movies (`type => "MOVIE"`) in the US (`region => "US"`) releasing in the next 90 days.
-2. **GraphQL Query**: The method uses a GraphQL query to fetch the required data from an external service.
-3. **Date Calculation**: The method computes the `startDate` and `futureDate` based on the current date, modified by the `startDateOverride` and `endDateOverride` parameters.
+- Default date range is today to 90 days in future
+- Region codes follow ISO 3166-1 alpha-2 format
+- Cast list limited to principal actors
+- Image URLs may expire after some time
+- TV episodes may not include full series metadata
