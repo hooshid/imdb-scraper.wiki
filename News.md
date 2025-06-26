@@ -1,63 +1,84 @@
 # News Class
-The `News` class allows you to retrieve the latest news articles from IMDb based on a specified category. It uses GraphQL to fetch structured data and returns simplified information such as title, author, date, source, content, and image details.
 
-## Methods
-### `newsList(string $listType, int $limit = 250): array`
-This method fetches a list of news articles from IMDb for a given category. It returns structured data as an array.
+The `News` class retrieves entertainment news articles from IMDb across various categories including movies, TV, celebrities, and more.
 
-#### Parameters
-Parameter | Type | Description | Example
--- | -- | -- | --
-$listType | string | The news category to retrieve. Must be one of: MOVIE, TV, CELEBRITY, TOP, INDIE. | "MOVIE"
-$limit | int | Number of news articles to retrieve. Defaults to 250. | 10
+## newsList()
 
-#### Returns
-An array of news article items containing metadata such as ID, title, date, source, and image information. If the category is invalid or the query fails, an exception may be thrown.
+### Method Documentation
+Fetches a list of news articles for a specified category. Returns structured news data including article metadata, content, and associated images.
 
-#### Example Usage
-
+### Method Signature
 ```php
-$news = new News();
-$items = $news->newsList('MOVIE', 5);
-
-print_r($items);
+public function newsList(string $listType, int $limit = 250): array
 ```
 
-This will return an array of the latest 5 movie news articles:
+### Parameters
+
+|Parameter|Type|Default|Required|Description|
+|---|---|---|---|---|
+|listType|string||YES|News category (MOVIE, TV, CELEBRITY, TOP, INDIE)|
+|limit|int|250|NO|Maximum number of articles to retrieve (max 250)|
+
+#### Valid listType Values
+- MOVIE: Film industry news
+- TV: Television news
+- CELEBRITY: Celebrity gossip and updates
+- TOP: Top trending entertainment news
+- INDIE: Independent film news
+
+### Example Usage
 ```php
-[
-  {
-    "id": "ni65263726",
-    "title": "‘The Equalizer’ Canceled After Five Seasons at CBS",
-    "author": "Joe Otterson",
-    "date": "2025-05-03T00:30:00Z",
-    "sourceUrl": "https://variety.com/2025/tv/news/the-equalizer-canceled-cbs-1236385467/",
-    "sourceLabel": "Variety - TV News",
-    "plaidHtml": "<a class=\"ipc-md-link ipc-md-link--entity\" href=\"/company/co0070627/\">CBS</a> has canceled...",
-    "plainText": "CBS has canceled the reboot of “The Equalizer” after five seasons...",
+$news = new \Hooshid\ImdbScraper\News();
+$movieNews = $news->newsList('MOVIE', 10);
+$topStories = $news->newsList('TOP');
+```
+
+### Return Value
+
+|Key|Type|Description|
+|---|---|---|
+|id|string|Unique article identifier|
+|title|string|Article headline|
+|author|string|Author byline|
+|date|string|Publication date (Y-m-d H:i:s format)|
+|source_url|string|Direct article URL|
+|source_home_url|string|Publisher homepage URL|
+|source_label|string|News source name|
+|plain_html|string|Formatted HTML content|
+|plain_text|string|Plain text content|
+|image|array|Associated image data|
+|image.url|string|Image URL|
+|image.width|int|Image width in pixels|
+|image.height|int|Image height in pixels|
+
+### Example Return
+```php
+{
+    "id": "ni65348669",
+    "title": "'28 Years Later' Ignites U.K., Ireland Box Office",
+    "author": "Naman Ramachandran",
+    "date": "2025-06-24 01:58:26",
+    "source_url": "https://variety.com/2025/film/box-office/28-years-later-uk-ireland-box-office-1236438843/",
+    "source_home_url": "http://variety.com/",
+    "source_label": "Variety - Film News",
+    "plain_html": "<a href=\"/title/tt10548174/\">28 Years Later</a> opened atop the U.K. and Ireland box office...",
+    "plain_text": "28 Years Later opened atop the U.K. and Ireland box office...",
     "image": {
-      "url": "https://m.media-amazon.com/images/M/MV5BZjU1ZTYyNDItMzQzYS00ZjhhLWIxMTctOTQ5ZmRkOWI2NDNmXkEyXkFqcGc@._V1_.jpg",
-      "width": 3000,
-      "height": 2000
+        "url": "https://m.media-amazon.com/images/M/MV5BNjgwYTI0YjctMWYzNS00MmI1LWI5YTctNmE1YjBkNDFlNWMxXkEyXkFqcGc@._V1_.jpg",
+        "width": 1080,
+        "height": 1350
     }
-  }
-  // ...
-]
+}
 ```
 
-## Supported Categories
-The `newsList` method only accepts the following category types:
+### Error Handling
+- Returns empty array when:
+  - No news articles found for specified category
+  - Invalid API response structure
+- Throws InvalidArgumentException for invalid listType
+- Throws Exception for API request failures
 
-Constant | Description
--- | --
-MOVIE | Movie-related news
-TV | TV news
-CELEBRITY | Celebrity news
-TOP | Top news
-INDIE | Indie-related news
-
-Using an invalid type will result in an `InvalidArgumentException`.
-
-## Exceptions
-* `InvalidArgumentException `— Thrown if the provided category is not one of the allowed types.
-* `Exception `— Thrown if the GraphQL query fails.
+### Notes
+- The limit parameter has a maximum effective value of 250
+- Some fields may be null if data isn't available from the source
+- Plain HTML content includes IMDb entity links
