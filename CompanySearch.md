@@ -33,10 +33,10 @@ $disneyResults = $companySearch->search("disney", 20);
 |id|string|IMDb company ID|
 |name|string|Official company name|
 |rank|array|Ranking information with sub-fields|
-|rank.current_rank|int|Current rank position|
-|rank.change_direction|string|Direction of rank change (UP/DOWN)|
-|rank.difference|int|Amount of rank change|
-|country|string|Country of origin|
+|rank.current_rank|int\|null|Current rank position|
+|rank.change_direction|string\|null|Direction of rank change (UP/DOWN)|
+|rank.difference|int\|null|Amount of rank change|
+|country|string\|null|Country of origin|
 |types|string[]|Array of company types|
 
 ### Example Return
