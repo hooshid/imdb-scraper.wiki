@@ -39,14 +39,14 @@ $topStories = $news->newsList('TOP');
 |---|---|---|
 |id|string|Unique article identifier|
 |title|string|Article headline|
-|author|string|Author byline|
-|date|string|Publication date (Y-m-d H:i:s format)|
-|source_url|string|Direct article URL|
-|source_home_url|string|Publisher homepage URL|
-|source_label|string|News source name|
-|plain_html|string|Formatted HTML content|
-|plain_text|string|Plain text content|
-|image|array|Associated image data|
+|author|string\|null|Author byline|
+|date|string\|null|Publication date (Y-m-d H:i:s format)|
+|source_url|string\|null|Direct article URL|
+|source_home_url|string\|null|Publisher homepage URL|
+|source_label|string\|null|News source name|
+|plain_html|string\|null|Formatted HTML content|
+|plain_text|string\|null|Plain text content|
+|image|array\|null|Associated image data|
 |image.url|string|Image URL|
 |image.width|int|Image width in pixels|
 |image.height|int|Image height in pixels|
