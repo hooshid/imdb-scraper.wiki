@@ -1,115 +1,307 @@
-# `Chart` Class Documentation
+# Chart Class
 
-The `Chart` class is used to retrieve IMDb box office summaries and top lists from IMDb. It provides two main functionalities:
-- Fetching the USA weekend box-office summary.
-- Fetching various top lists such as IMDb's Top 250 Movies or specific regional film lists.
+The `Chart` class provides access to various IMDb charts including box office data, top rated lists, and popularity rankings.
 
-## Methods
+## getBoxOffice()
 
-### `getBoxOffice()`
+### Method Documentation
+Retrieves the current weekend box office results for US theaters, including earnings data and film metadata.
 
-Fetches the USA Weekend Box-Office Summary, including weekend earnings, total gross earnings, and weeks of release for each movie.
-
-#### Return:
-- **array**: An array of associative arrays, each representing a movie in the weekend box-office summary with the following fields:
-  - `id` (string): IMDb ID of the movie.
-  - `title` (string): Title of the movie.
-  - `weeks` (string): The number of weeks the movie has been released.
-  - `weekend` (float): Weekend gross in millions.
-  - `gross` (float): Total gross in millions.
-
-#### Example:
+### Method Signature
 ```php
-$chart = new Chart();
-$boxOfficeSummary = $chart->getBoxOffice();
+public function getBoxOffice(): array
 ```
 
-#### Output Example:
+### Example Usage
 ```php
-[
-    [
-        'id' => 'tt1234567',
-        'title' => 'Movie Title',
-        'weeks' => '4',
-        'weekend' => 12.3,   // Weekend gross in millions
-        'gross' => 100.5     // Total gross in millions
-    ],
-    // More entries...
-]
+$chart = new \Hooshid\ImdbScraper\Chart();
+$boxOffice = $chart->getBoxOffice();
 ```
 
----
+### Return Value
 
-### `getList(string $listType = "TOP_250")`
+|Key|Type|Description|
+|---|---|---|
+|weekend_start_date|string\|null|Start date of weekend period (YYYY-MM-DD)|
+|weekend_end_date|string\|null|End date of weekend period (YYYY-MM-DD)|
+|list|array[]|Array of box office entries|
+|list[].id|string|IMDb title ID|
+|list[].title|string|Film title|
+|list[].rating|float\|null|Average user rating|
+|list[].votes|int\|null|Number of user ratings|
+|list[].lifetime_gross_amount|int\|null|Total domestic gross earnings|
+|list[].lifetime_gross_currency|string\|null|Currency code for earnings|
+|list[].weekend_gross_amount|int\|null|Weekend gross earnings|
+|list[].weekend_gross_currency|string\|null|Currency code for earnings|
+|list[].weeks_released|int\|null|Number of weeks in release|
+|list[].image|array\|null|Primary image data|
+|list[].image.url|string|Image URL|
+|list[].image.width|int|Image width in pixels|
+|list[].image.height|int|Image height in pixels|
 
-Fetches IMDb top lists, such as the Top 250 Movies, TV shows, or regional-specific lists. The `listType` parameter defines the type of list to fetch.
-
-#### Parameters:
-- **$listType** (string, optional): The type of IMDb top list to retrieve. Possible values:
-  - `TOP_250`: Overall IMDb Top 250 Feature Films.
-  - `TOP_250_TV`: Overall IMDb Top 250 TV Shows.
-  - `TOP_250_ENGLISH`: Top 250 English Feature Films.
-  - `TOP_250_INDIA`: Top 250 Indian Feature Films.
-  - `TOP_50_TELUGU`: Top 50 Telugu Feature Films.
-  - `TOP_50_TAMIL`: Top 50 Tamil Feature Films.
-  - `TOP_50_MALAYALAM`: Top 50 Malayalam Feature Films.
-  - `TOP_50_BENGALI`: Top 50 Bengali Feature Films.
-  - `BOTTOM_100`: Overall IMDb Bottom 100 Feature Films.
-
-#### Return:
-- **array**: An array of associative arrays, each representing a movie or TV show from the list with the following fields:
-  - `rank` (int): The rank of the movie/TV show.
-  - `id` (string): IMDb ID of the movie/TV show.
-  - `title` (string): Title of the movie/TV show.
-  - `type` (string): Type of the item (Movie, TV, etc.).
-  - `imageUrl` (string): URL of the movie/TV show's poster image.
-  - `year` (int): Release year of the movie/TV show.
-  - `rating` (float): IMDb rating.
-  - `votes` (int): Number of votes.
-
-#### Example:
+### Example Return
 ```php
-$chart = new Chart();
-$top250Movies = $chart->getList('TOP_250');
+{
+    "weekend_start_date": "2025-06-20",
+    "weekend_end_date": "2025-06-22",
+    "list": [
+        {
+            "id": "tt26743210",
+            "title": "How to Train Your Dragon",
+            "rating": 8.1,
+            "votes": 36312,
+            "lifetime_gross_amount": 171805710,
+            "lifetime_gross_currency": "USD",
+            "weekend_gross_amount": 36577190,
+            "weekend_gross_currency": "USD",
+            "weeks_released": 2,
+            "image": {
+                "url": "https://m.media-amazon.com/images/M/MV5BODA5Y2M0NjctNWQzMy00ODRhLWE0MzUtYmE1YTAzZjYyYmQyXkEyXkFqcGc@._V1_.jpg",
+                "width": 3158,
+                "height": 5000
+            }
+        }
+    ]
+}
 ```
 
-#### Output Example:
+### Error Handling
+- Returns empty array if no box office data available
+- Throws Exception on API request failure
+
+### Notes
+- Only returns top 10 box office performers
+- Earnings data is for domestic (US) market only
+- Week counts start from first wide release date
+
+## getList()
+
+### Method Documentation
+Retrieves ranked lists of titles such as the IMDb Top 250 or genre-specific rankings.
+
+### Method Signature
 ```php
-[
-    [
-        'rank' => 1,
-        'id' => 'tt0111161',
-        'title' => 'The Shawshank Redemption',
-        'type' => 'Movie',
-        'imageUrl' => [
-                        'original' => 'https://image.url'
-                      ],
-        'year' => 1994,
-        'rating' => 9.3,
-        'votes' => 2400000
-    ],
-    // More entries...
-]
+public function getList(string $listType): array
 ```
 
----
+### Parameters
 
-## Usage
+|Parameter|Type|Default|Required|Description|
+|---|---|---|---|---|
+|listType|string||YES|Type of list to retrieve|
 
-To use this class, you first need to create an instance of `Chart`, and then call the desired method based on whether you want to retrieve the weekend box-office summary or a specific IMDb list.
+#### Valid listType Values
+- TOP_250: Top 250 Movies
+- TOP_250_TV: Top 250 TV Shows  
+- TOP_250_ENGLISH: Top 250 English Movies
+- TOP_250_INDIA: Top 250 Indian Movies
+- TOP_50_TELUGU: Top 50 Telugu Movies
+- TOP_50_TAMIL: Top 50 Tamil Movies
+- TOP_50_MALAYALAM: Top 50 Malayalam Movies
+- TOP_50_BENGALI: Top 50 Bengali Movies
+- BOTTOM_100: Bottom 100 Movies
 
+### Example Usage
 ```php
-$chart = new Chart();
-
-// Fetch weekend box-office summary
-$boxOfficeData = $chart->getBoxOffice();
-
-// Fetch IMDb Top 250 Movies
+$chart = new \Hooshid\ImdbScraper\Chart();
 $topMovies = $chart->getList('TOP_250');
+$bottomMovies = $chart->getList('BOTTOM_100');
 ```
 
----
+### Return Value
 
-## Notes
-- The `listType` must be one of the predefined types. Any invalid list type will return an empty array.
-- Gross and weekend earnings are handled in millions, and are converted to float values for easier manipulation.
+|Key|Type|Description|
+|---|---|---|
+|id|string|IMDb title ID|
+|title|string|Title name|
+|rank|int|Current ranking position|
+|type|string\|null|Title type (Movie/TV/etc)|
+|runtime_minutes|int\|null|Runtime in minutes|
+|runtime_seconds|int\|null|Runtime in seconds|
+|year|int\|null|Release year|
+|rating|float\|null|Average rating|
+|votes|int\|null|Number of votes|
+|image|array\|null|Primary image data|
+|image.url|string|Image URL|
+|image.width|int|Image width|
+|image.height|int|Image height|
+
+### Example Return
+```php
+[
+    {
+        "id": "tt0111161",
+        "title": "The Shawshank Redemption",
+        "rank": 1,
+        "type": "Movie",
+        "runtime_minutes": 142,
+        "runtime_seconds": 8520,
+        "year": 1994,
+        "rating": 9.3,
+        "votes": 3060742,
+        "image": {
+            "url": "https://m.media-amazon.com/images/M/MV5BMDAyY2FhYjctNDc5OS00MDNlLThiMGUtY2UxYWVkNGY2ZjljXkEyXkFqcGc@._V1_.jpg",
+            "width": 1200,
+            "height": 1800
+        }
+    }
+]
+```
+
+### Error Handling
+- Returns empty array for invalid listType
+- Throws Exception on API request failure
+
+### Notes
+- Lists are updated daily
+- Some lists may contain fewer than the maximum items
+
+## getMostPopularTitles()
+
+### Method Documentation
+Retrieves popularity-based charts that can be filtered by genre.
+
+### Method Signature
+```php
+public function getMostPopularTitles(string $listType, string $genreId = null): array
+```
+
+### Parameters
+
+|Parameter|Type|Default|Required|Description|
+|---|---|---|---|---|
+|listType|string||YES|Type of chart to retrieve|
+|genreId|string\|null|null|NO|Optional genre filter|
+
+#### Valid listType Values
+- MOST_POPULAR_MOVIES
+- TOP_RATED_MOVIES  
+- LOWEST_RATED_MOVIES
+- TOP_RATED_ENGLISH_MOVIES
+- MOST_POPULAR_TV_SHOWS
+- TOP_RATED_TV_SHOWS
+
+### Example Usage
+```php
+$chart = new \Hooshid\ImdbScraper\Chart();
+$popular = $chart->getMostPopularTitles('MOST_POPULAR_MOVIES');
+$horror = $chart->getMostPopularTitles('TOP_RATED_MOVIES', 'Horror');
+```
+
+### Return Value
+
+|Key|Type|Description|
+|---|---|---|
+|id|string|IMDb title ID|
+|title|string|Title name|
+|rank|int|Current popularity rank|
+|type|string\|null|Title type|
+|runtime_minutes|int\|null|Runtime in minutes|
+|runtime_seconds|int\|null|Runtime in seconds|
+|genres|string[]|Array of genre names|
+|year|int\|null|Release year|
+|rating|float\|null|Average rating|
+|votes|int\|null|Number of votes|
+|image|array\|null|Primary image data|
+|image.url|string|Image URL|
+|image.width|int|Image width|
+|image.height|int|Image height|
+
+### Example Return
+```php
+[
+    {
+        "id": "tt10548174",
+        "title": "28 Years Later",
+        "rank": 1,
+        "type": "Movie",
+        "runtime_minutes": 115,
+        "runtime_seconds": 6900,
+        "genres": ["Horror","Thriller"],
+        "year": 2025,
+        "rating": 7.2,
+        "votes": 33189,
+        "image": {
+            "url": "https://m.media-amazon.com/images/M/MV5BNjgwYTI0YjctMWYzNS00MmI1LWI5YTctNmE1YjBkNDFlNWMxXkEyXkFqcGc@._V1_.jpg",
+            "width": 1080,
+            "height": 1350
+        }
+    }
+]
+```
+
+### Error Handling
+- Returns empty array for invalid listType
+- Throws Exception on API request failure
+
+### Notes
+- Genre filter only applies to movie lists
+- Popularity ranks update frequently
+
+## getMostPopularNames()
+
+### Method Documentation
+Retrieves the top 100 most popular celebrities from IMDb's Starmeter chart.
+
+### Method Signature
+```php
+public function getMostPopularNames(): array
+```
+
+### Example Usage
+```php
+$chart = new \Hooshid\ImdbScraper\Chart();
+$stars = $chart->getMostPopularNames();
+```
+
+### Return Value
+
+|Key|Type|Description|
+|---|---|---|
+|id|string|IMDb name ID|
+|name|string|Full name|
+|rank|int\|null|Current starmeter rank|
+|professions|string[]|Array of profession categories|
+|known_for|array[]|Notable works|
+|known_for[].id|string|Title ID|
+|known_for[].title|string|Title name|
+|known_for[].year|int\|null|Release year|
+|known_for[].end_year|int\|null|End year (for series)|
+|image|array\|null|Primary image data|
+|image.url|string|Image URL|
+|image.width|int|Image width|
+|image.height|int|Image height|
+
+### Example Return
+```php
+[
+    {
+        "id": "nm0328828",
+        "name": "Matthew Goode",
+        "rank": 1,
+        "professions": ["Actor","Self","Archive Footage"],
+        "known_for": [
+            {
+                "id": "tt2084970",
+                "title": "The Imitation Game",
+                "year": 2014,
+                "end_year": null
+            }
+        ],
+        "image": {
+            "url": "https://m.media-amazon.com/images/M/MV5BMTY5MDI4NzkxOV5BMl5BanBnXkFtZTgwNzc2MzU0MzE@._V1_.jpg",
+            "width": 1360,
+            "height": 2048
+        }
+    }
+]
+```
+
+### Error Handling
+- Returns empty array if no data available
+- Throws Exception on API request failure
+
+### Notes
+- Starmeter ranks update frequently based on page views
+- Known-for titles are limited to 5 per person
+- Profession categories indicate primary roles
