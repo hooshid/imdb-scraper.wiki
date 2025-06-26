@@ -32,9 +32,9 @@ $warnerInfo = $company->getInfo("co0185428");
 |id|string|IMDb company ID|
 |name|string|Official company name|
 |rank|array|Ranking information|
-|rank.current_rank|int|Current rank position|
-|rank.change_direction|string|Direction of rank change (UP/DOWN)|
-|rank.difference|int|Amount of rank change|
+|rank.current_rank|int\|null|Current rank position|
+|rank.change_direction|string\|null|Direction of rank change (UP/DOWN)|
+|rank.difference|int\|null|Amount of rank change|
 |country|string|Country of origin|
 |types|string[]|Array of company types|
 |staff|array[]|List of key staff members|
@@ -43,7 +43,7 @@ $warnerInfo = $company->getInfo("co0185428");
 |staff[].employments|array[]|Employment details|
 |staff[].employments[].employment_title|string|Job title|
 |staff[].employments[].occupation|string|Occupation category|
-|staff[].employments[].branch|string|Location/branch|
+|staff[].employments[].branch|string\|null|Location/branch|
 |known_for|array[]|Notable productions|
 |known_for[].id|string|Title's IMDb ID|
 |known_for[].title|string|Title name|
@@ -51,8 +51,8 @@ $warnerInfo = $company->getInfo("co0185428");
 |known_for[].jobs[].category|string|Job category|
 |known_for[].jobs[].job|string|Specific job|
 |known_for[].countries|string[]|Countries of distribution|
-|known_for[].year|int|Release year|
-|known_for[].end_year|int|End year (for series)|
+|known_for[].year|int\|null|Release year|
+|known_for[].end_year|int\|null|End year (for series)|
 |affiliations|array[]|Company relationships|
 |affiliations[].id|string|Affiliated company ID|
 |affiliations[].name|string|Affiliated company name|
