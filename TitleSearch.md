@@ -4,7 +4,7 @@
 
 The `TitleSearch` class provides advanced search functionality for IMDb titles with extensive filtering capabilities. It allows searching by title text, type, genre, release date, country, language, and other criteria, returning structured results with detailed title information.
 
-## search Method
+## search()
 
 ### Method Signature
 ```php
