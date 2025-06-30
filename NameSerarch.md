@@ -1,129 +1,144 @@
+Here's the comprehensive documentation for the `NameSearch` class:
+
 # NameSearch Class
 
-The `NameSearch` class provides functionality to perform advanced name searches using various parameters such as name, birth date, gender, etc. The class allows users to query and retrieve name records, along with additional details such as bio, image, and professions.
+## Class Overview
+The NameSearch class provides advanced search functionality for names (actors, directors, etc.) on IMDb. It allows filtering by various criteria including name, birth/death dates, gender, and more. The search results include detailed information about each person including their image, professions, biography, and known works.
 
-## Methods
+## search Method
 
-### `search(array $params = []): array`
+### Method Description
+Performs an advanced name search on IMDb with multiple filtering options. Returns an array of matching names with detailed information including professions, biography, known works, and images.
 
-Performs an advanced search based on the input parameters and returns an array of name records.
-
-#### Parameters
-
-- **`params`** (array): The input parameters for the search. The array supports the following keys:
-
-  | Key                    | Type   | Description                                                                                     |
-  |------------------------|--------|-------------------------------------------------------------------------------------------------|
-  | `name`                 | string | The name to search for. Can be an empty string to search without a name filter.                 |
-  | `birthMonthDay`        | string | Birthdate in `MM-DD` format, with 2 digits for the month and day (e.g., `01-15`).               |
-  | `birthDateRangeStart`  | string | Birthdate search start                                                                          |
-  | `birthDateRangeEnd`    | string | Birthdate search end                                                                            |
-  | `deathDateRangeStart`  | string | Deathdate search start                                                                          |
-  | `deathDateRangeEnd`    | string | Deathdate search end                                                                            |
-  | `birthPlace`           | string | birthPlace (like Amesterdam)                                                                    |
-  | `gender`               | string | Gender filter. Can be one of `MALE`, `FEMALE`, `NON_BINARY`, `OTHER`.                           |
-  | `adult`                | string | Explicit content filter. Can be `EXCLUDE_ADULT` or `INCLUDE_ADULT`.                             |
-  | `limit`                | int    | The number of records to return. Default is `50`.                                               |
-  | `sortBy`               | string | Sorting criteria. Can be `POPULARITY`, `NAME`, `BIRTH_DATE`, or `DEATH_DATE`.                   |
-  | `sortOrder`            | string | Sorting order. Can be `ASC` for ascending or `DESC` for descending.                             |
-
-#### Example
-
+### Method Signature
 ```php
-$params = [
-    'name' => 'John',
-    'birthMonthDay' => '01-15',
-    'gender' => 'MALE',
-    'adult' => 'EXCLUDE_ADULT',
-    'limit' => 10,
-    'sortBy' => 'NAME',
-    'sortOrder' => 'ASC'
-];
-
-$searchResults = $nameSearch->search($params);
+public function search(array $params = []): array
 ```
 
-#### Return Value
+### Parameters
+|Parameter|Type|Default|Required|Description|
+|---|---|---|---|---|
+|name|string|""|NO|Full or partial name to search|
+|birthMonthDay|string|""|NO|Month and day in MM-DD format (e.g. "04-02")|
+|birthDateRangeStart|string|""|NO|Birth date range start (YYYY-MM-DD)|
+|birthDateRangeEnd|string|""|NO|Birth date range end (YYYY-MM-DD)|
+|deathDateRangeStart|string|""|NO|Death date range start (YYYY-MM-DD)|
+|deathDateRangeEnd|string|""|NO|Death date range end (YYYY-MM-DD)|
+|birthPlace|string|""|NO|Birth place location|
+|gender|string|""|NO|Gender filter|
+|adult|string|"EXCLUDE_ADULT"|NO|Adult content filter|
+|limit|int|50|NO|Maximum results|
+|sortBy|string|"POPULARITY"|NO|Sort field|
+|sortOrder|string|"ASC"|NO|Sort direction|
 
-- Returns an **array** of search results, where each record includes the following details:
+#### gender Parameter Values
+- MALE
+- FEMALE
+- NON_BINARY
+- OTHER
 
-Key | Type | Description
--- | -- | --
-`index` | int | The index of the result in the list (starts from 1).
-`id` | string | The IMDb ID of the person (starts with `nm`).
-`url` | string | Full IMDb URL of the person.
-`name` | string | The name of the person.
-`image` | array | URL, width and height of the person's image (if available).
-`professions` | array | Primary profession(s) of the person (e.g., Actor, Director, Writer).
-`bio` | string | Biography of the person.
-`known_for` | array | 5 Titles of Person which is known for it
+#### adult Parameter Values
+- INCLUDE_ADULT
+- EXCLUDE_ADULT
 
-#### Example Return
+#### sortBy Parameter Values
+- POPULARITY
+- NAME
+- BIRTH_DATE
+- DEATH_DATE
 
+#### sortOrder Parameter Values
+- ASC
+- DESC
+
+### Example Usage
+```php
+$nameSearch = new NameSearch();
+$results = $nameSearch->search([
+    'name' => 'Emma',
+    'birthMonthDay' => '04-02',
+    'gender' => 'FEMALE',
+    'limit' => 10,
+    'sortBy' => 'POPULARITY'
+]);
+```
+
+### Return Value
+|Key|Type|Description|
+|---|---|---|
+|results|array|Array of matched names|
+|total|int|Total number of matching results|
+
+#### results Array Structure
+|Key|Type|Description|
+|---|---|---|
+|index|int|Result position|
+|id|string|IMDb name ID|
+|url|string|Full IMDb URL|
+|name|string|Full name|
+|image|array\|null|Primary image with dimensions|
+|professions|string[]|Array of primary professions|
+|bio|string\|null|Biography text|
+|known_for|array|Notable works with title IDs and years|
+
+#### image Array Structure
+|Key|Type|Description|
+|---|---|---|
+|url|string|Image URL|
+|width|int|Image width in pixels|
+|height|int|Image height in pixels|
+
+#### known_for Array Structure
+|Key|Type|Description|
+|---|---|---|
+|id|string|IMDb title ID|
+|title|string|Title name|
+|year|int\|null|Release year|
+|end_year|int\|null|End year for series|
+
+### Example Return
 ```php
 [
-  [
-    'index' => 1,
-    'id' => 'nm0000123',
-    'url' => 'https://www.imdb.com/name/nm0000123',
-    'name' => 'John Doe',
-    'image' => {
-      'url': "https://m.media-amazon.com/images/M/MV5BZWY5NGU0NmUtNTQ5YS00ZDA2LWFlZTktNGJjMTYwMzJkZmMzXkEyXkFqcGc@._V1_.jpg",
-      'width': 3000,
-      'height': 1993
-    },
-    'professions' => ['Actor', 'Producer'],
-    'bio' => 'John Doe is a well-known actor and producer...',
-    'known_for' => [
-        {
-          'id': "tt6263850",
-          'title': "Deadpool & Wolverine",
-          'year': 2024,
-          'endYear': null
-        },
-        // ...
-    ]
-  ],
-  // More records...
+    'results' => [
+        [
+            'index' => 1,
+            'id' => 'nm3528821',
+            'url' => 'https://www.imdb.com/name/nm3528821/',
+            'name' => 'Emma Myers',
+            'image' => [
+                'url' => 'https://m.media-amazon.com/images/M/...jpg',
+                'width' => 2667,
+                'height' => 4000
+            ],
+            'professions' => ['Actress'],
+            'bio' => 'Emma Myers was born on 2 April 2002...',
+            'known_for' => [
+                [
+                    'id' => 'tt13443470',
+                    'title' => 'Wednesday',
+                    'year' => 2022,
+                    'end_year' => null
+                ]
+            ]
+        ]
+    ],
+    'total' => 18236
 ]
 ```
 
-#### Exception Handling
+### Error Handling
+- Returns empty results array if:
+  - No search constraints provided
+  - No matching results found
+  - Invalid API response structure
+- Throws Exception if:
+  - API request fails
+  - Invalid date formats provided
 
-- **Throws Exception**: The method will throw an exception if there is an issue with the GraphQL query or data processing.
-
-## Internal Workflow
-
-1. **Default Parameter Values**: The method sets default values for the parameters (e.g., `limit` is set to 50, and sorting is by `POPULARITY` in ascending order).
-2. **Query Generation**: A GraphQL query is dynamically built based on the provided parameters.
-3. **Result Formatting**: The returned data is formatted into an array of results, each containing the name, IMDb ID, URL, image, profession, and bio.
-
-## Example Usage
-
-```php
-$nameSearch = new NameSearch();
-
-// Search for all female actors born on January 15, excluding adult content
-$params = [
-    'name' => '',
-    'birthMonthDay' => '01-15',
-    'gender' => 'FEMALE',
-    'adult' => 'EXCLUDE_ADULT',
-    'limit' => 5,
-    'sortBy' => 'POPULARITY',
-    'sortOrder' => 'DESC'
-];
-
-$results = $nameSearch->search($params);
-
-foreach ($results as $result) {
-    echo "Name: {$result['name']}\n";
-    echo "URL: {$result['url']}\n";
-    echo "Bio: {$result['bio']}\n";
-}
-```
-
-## Notes
-
-- The `limit` parameter controls how many results are returned. Adjust this value for performance when large datasets are queried.
-- The sorting options (`sortBy`, `sortOrder`) allow you to customize the order of the results based on popularity, name, or birth/death dates.
+### Notes
+- At least one search parameter should be provided for meaningful results
+- Date parameters must be in valid YYYY-MM-DD format
+- The limit parameter controls how many results are returned. Adjust this value for performance when large datasets are queried.
+- The 'total' count may be higher than the number of returned results due to pagination (limit parameter)
+- Biography text may contain HTML line breaks
+- known_for entries are limited to 5 per result by default
