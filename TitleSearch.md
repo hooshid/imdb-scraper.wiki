@@ -1,35 +1,36 @@
-# `TitleSearch` Class
+# TitleSearch Class
 
-The `TitleSearch` class extends the `Base` class and provides functionality to search for movie and TV show titles using various parameters.
-The default parameters are all empty as you need to provide search input.
-Calling `search` method without any parameters returns empty array, no point to search, so at least one parameter has to be provided!
+## Method Documentation
 
-## `search(array $params = []) : array`
+The `TitleSearch` class provides advanced search functionality for IMDb titles with extensive filtering capabilities. It allows searching by title text, type, genre, release date, country, language, and other criteria, returning structured results with detailed title information.
 
-This method performs an advanced title search based on the parameters provided. It returns an array of search results.
+## search Method
+
+### Method Signature
+```php
+public function search(array $params = []): array
+```
 
 ### Parameters
 
-Parameter | Type | Description | Example
--|--|-|-
-`searchTerm` | string | Search term for title text. | `"Inception"`
-`types` | string | A comma-separated list of title type IDs. | `"movie,tvSeries"`
-`genres` | string | A comma-separated list of genre IDs. | `"Action,Drama"`
-`creditId` | string | IMDb name ID for searching based on credited names (works only with nameID). | `"nm0001228"` (Peter Fonda)
-`startDate` | string | Search for titles released from this date onward (ISO format). | `"1975-01-01"`
-`endDate` | string | Search for titles released until this date (ISO format). If both dates are provided, searches within the date span. | `"2020-12-31"`
-`countries` | string | A comma-separated list of ISO 3166 country codes. | `"US,DE"`
-`languages` | string | A comma-separated list of ISO 639 language codes. | `"en,de"`
-`companies` | string | A comma-separated list companies name. | `"mgm,paramount"`
-`keywords` | string | A comma-separated list keywords. | `"Gold"`
-`adult` | string | Filter explicit content. Accepts `INCLUDE_ADULT` or `EXCLUDE_ADULT`. Default is `EXCLUDE_ADULT`. | `"EXCLUDE_ADULT"`
-`limit` | int | Limit the number of results. Default is `50`. | `100`
-`sortBy` | string | Sort results by one of the available sorting options (see below). Default is `POPULARITY`. | `"BOX_OFFICE_GROSS_DOMESTIC"`
-`sortOrder` | string | Sort order. Accepts `ASC` (ascending) or `DESC` (descending). Default is `ASC`. | `"DESC"`
+|Parameter|Type|Default|Required|Description|
+|---|---|---|---|---|
+|searchTerm|string|""|NO|Title to search for|
+|types|string|""|NO|Comma-separated title types|
+|genres|string|""|NO|Comma-separated genres|
+|creditId|string|""|NO|Comma-separated name IDs to filter by|
+|startDate|string|""|NO|Start of release date range (YYYY-MM-DD)|
+|endDate|string|""|NO|End of release date range (YYYY-MM-DD)|
+|countries|string|""|NO|Comma-separated country codes|
+|languages|string|""|NO|Comma-separated language codes|
+|companies|string|""|NO|Comma-separated company IDs|
+|keywords|string|""|NO|Comma-separated keywords|
+|adult|string|"EXCLUDE_ADULT"|NO|Content filter|
+|limit|int|50|NO|Results per page|
+|sortBy|string|"POPULARITY"|NO|Field to sort by|
+|sortOrder|string|"ASC"|NO|Sort direction|
 
-### Title Type IDs
-
-The following title type IDs can be used in the `types` parameter:
+#### types Parameter Values
 - movie
 - tvSeries
 - short
@@ -44,9 +45,7 @@ The following title type IDs can be used in the `types` parameter:
 - podcastSeries
 - podcastEpisode
 
-### Genre IDs
-
-The following genre IDs can be used in the `genres` parameter:
+#### genres Parameter Values
 - Action
 - Adult
 - Adventure
@@ -76,69 +75,108 @@ The following genre IDs can be used in the `genres` parameter:
 - War
 - Western
 
-### Sorting Options
+#### adult Parameter Values
+- EXCLUDE_ADULT
+- INCLUDE_ADULT
 
-You can sort the results using the `sortBy` parameter with one of the following options:
+#### sortBy Parameter Values
+- POPULARITY
+- RANKING
+- RELEASE_DATE
+- YEAR
+- RUNTIME
+- BOX_OFFICE_GROSS_DOMESTIC
+- METACRITIC_SCORE
 
-| Sort By                     | Description                                                                                                                                   |
-|-----------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------|
-| `BOX_OFFICE_GROSS_DOMESTIC`  | Gross revenue pulled in via box-office in the Domestic market (U.S., Canada, and Puerto Rico).                                                |
-| `METACRITIC_SCORE`           | Overall Metascore based on critic reviews. Titles without a metascore are placed at the end when using `ASC`.                                  |
-| `MY_RATING`                  | Star Rating given by the requesting user.                                                                                                     |
-| `MY_RATING_DATE`             | Date when the user rated a title.                                                                                                             |
-| `POPULARITY`                 | Title popularity based on IMDb's TitleMeter (non-episodic titles).                                                                            |
-| `RANKING`                    | Ranking based on a specific ranking algorithm (requires a ranked title list constraint).                                                      |
-| `RELEASE_DATE`               | Earliest wide release date of a title. Titles without a release date are placed at the end when using `ASC`.                                   |
-| `RUNTIME`                    | The length of the title in terms of runtime. Shorter titles will appear first when sorting by `ASC`.                                          |
-| `TITLE_REGIONAL`             | Alphabetical sorting based on regional title text determined by user language preferences. Defaults to original title otherwise.              |
-| `USER_RATING`                | Weighted IMDb Star Rating as determined by users. Titles with fewer ratings are placed at the end when using `ASC`.                            |
-| `USER_RATING_COUNT`          | Count of ratings given by users. Titles with fewer ratings are placed at the end when using `ASC`.                                            |
-| `YEAR`                       | The recognized year of the title. Older titles will appear first when sorting by `ASC`.                                                       |
+#### sortOrder Parameter Values
+- ASC
+- DESC
 
 ### Example Usage
-
 ```php
 $titleSearch = new TitleSearch();
-$params = [
-    'searchTerm' => 'Inception',
-    'genres' => 'Action,Drama',
-    'types' => 'movie',
-    'startDate' => '2000-01-01',
-    'endDate' => '2020-12-31',
-    'countries' => 'US,DE',
-    'languages' => 'en,de',
-    'adult' => 'EXCLUDE_ADULT',
+$results = $titleSearch->search([
+    'searchTerm' => 'Harry Potter',
+    'types' => 'movie,tvSeries',
+    'genres' => 'Adventure,Fantasy',
     'limit' => 10,
     'sortBy' => 'RELEASE_DATE',
     'sortOrder' => 'DESC'
-];
-
-$results = $titleSearch->search($params);
+]);
 ```
 
-This will search for movies with the title "Inception" that fall under the genres "Action" and "Drama," released between 2000 and 2020, and sort the results by release date in descending order.
+### Return Value
 
-### Return Example
+|Key|Type|Description|
+|---|---|---|
+|results|array[]|Array of matched titles|
+|total|int|Total number of matching results|
+|results[].id|string|IMDb title ID|
+|results[].url|string|Full IMDb URL for the title|
+|results[].title|string|Display title|
+|results[].original_title|string\|null|Original title if different|
+|results[].type|string\|null|Title type (Movie, TV Series, etc)|
+|results[].year|int\|null|Release year|
+|results[].end_year|int\|null|End year for series|
+|results[].plot|string\|null|Plot summary|
+|results[].runtime_formatted|string\|null|Runtime in HH:MM:SS format|
+|results[].runtime_minutes|int\|null|Runtime in minutes|
+|results[].runtime_seconds|int\|null|Runtime in seconds|
+|results[].rating|float\|null|Average user rating|
+|results[].votes|int\|null|Number of votes|
+|results[].metacritic|int\|null|Metacritic score|
+|results[].image|array\|null|Primary image data|
+|results[].image.url|string|Image URL|
+|results[].image.width|int|Image width in pixels|
+|results[].image.height|int|Image height in pixels|
 
-The search() method returns an array of titles with the following structure:
-
+### Example Return
 ```php
 [
-    [
-        'id' => 'tt1375666',
-        'url' => 'https://www.imdb.com/title/tt1375666',
-        'originalTitle' => 'Inception',
-        'title' => 'Inception',
-        'type' => 'movie',
-        'year' => '2010',
-        'imageUrl' => ['original' => 'https://some-image-url.com/inception.jpg']
-    ]
-    // ... more results
+    "results" => [
+        [
+            "id" => "tt0241527",
+            "url" => "https://www.imdb.com/title/tt0241527/",
+            "title" => "Harry Potter and the Sorcerer's Stone",
+            "original_title" => "Harry Potter and the Sorcerer's Stone",
+            "type" => "Movie",
+            "year" => 2001,
+            "end_year" => null,
+            "plot" => "An orphaned boy enrolls in a school of wizardry...",
+            "runtime_formatted" => "2:32:00",
+            "runtime_minutes" => 152,
+            "runtime_seconds" => 9120,
+            "rating" => 7.7,
+            "votes" => 908830,
+            "metacritic" => 65,
+            "image" => [
+                "url" => "https://m.media-amazon.com/images/M/...jpg",
+                "width" => 1972,
+                "height" => 2902
+            ]
+        ]
+    ],
+    "total" => 4269
 ]
 ```
 
-### External References
+### Error Handling
+- Returns empty results array if:
+  - No search parameters provided
+  - Invalid date format in startDate/endDate
+  - API request fails
+- Throws Exception for:
+  - Network/connection issues
+  - Invalid API responses
 
+### Notes
+- For best results, provide at least a searchTerm or one filter parameter
+- Date ranges must be in YYYY-MM-DD format
+- Multiple values in comma-separated fields (types, genres, etc) are treated as OR conditions
+- The total count may exceed the number of returned results due to pagination (limit parameter)
+- Some fields may be null for titles with incomplete data on IMDb
+
+### External References
 - [ISO 3166 Country Codes](https://en.wikipedia.org/wiki/List_of_ISO_3166_country_codes)
 - [ISO 639 Language Codes](https://en.wikipedia.org/wiki/List_of_ISO_639_language_codes)
 - [IMDb Advanced title search](https://www.imdb.com/search/title/)
