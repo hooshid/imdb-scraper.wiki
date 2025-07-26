@@ -1,97 +1,100 @@
-# `Video` Class
+# Video Class
 
-The `Video` class allows you to retrieve detailed information about a video using its unique ID (e.g., `vi123456`). It extracts metadata such as the video title, description, type, runtime, and available playback URLs.
+## Method Documentation
+The Video class provides methods to retrieve and process video information from IMDb, including trailers and other video content. It handles video metadata, associated title information, and direct playback URLs.
 
-## Methods
+## video
+Retrieves detailed information about a specific video by its ID, including playback URLs, runtime, description, and associated title data.
 
-### `video(string $id): array`
-
-This method retrieves video metadata and playback URLs from a specified video ID and fetches the video details and returns structured data as an array.
-
-#### Parameters
-
-| Parameter | Type   | Description                          | Example       |
-|-----------|--------|--------------------------------------|---------------|
-| `$id`     | string | The unique identifier for the video. | `"vi1234567"` |
-
-#### Returns
-
-An array containing metadata about the video, including its ID, type, title, description, thumbnail details, runtime, creation date, and available playback URLs. If the `$id` is empty or invalid, an empty array will be returned.
-
-#### Return Structure
-
-The method returns an array with the following structure:
-
+### Method Signature
 ```php
-[
-    'id' => 'vi1234567',                     // The video ID
-    'type' => 'Trailer',                     // Type of the video (e.g., Trailer, Clip)
-    'title_id' => 'tt1234567',               // IMDb title ID associated with the video
-    'title' => 'Inception',                  // Primary title of the video
-    'video_title' => 'Inception Official Trailer', // Title of the video
-    'description' => 'A mind-bending thriller...', // Description of the video
-    'caption' => 'Inception Poster',         // Caption for the primary image
-    'thumbnail' => 'https://example.com/thumbnail.jpg', // URL to the thumbnail image
-    'thumbnail_width' => 1920,               // Width of the thumbnail
-    'thumbnail_height' => 1080,              // Height of the thumbnail
-    'aspect_ratio' => '16:9',                // Aspect ratio of the video
-    'runtime' => '2:30',                     // Formatted runtime (HH:MM:SS)
-    'runtime_sec' => 150,                    // Runtime in seconds
-    'created_date' => '2023-01-01',          // Creation date of the video
-    'urls' => [                              // List of playback URLs
-        [
-            'quality' => '1080p',            // Quality label (e.g., 1080p, 720p)
-            'mime_type' => 'video/mp4',      // MIME type of the video
-            'url' => 'https://example.com/video_1080p.mp4' // URL of the video
-        ],
-        [
-            'quality' => '720p',
-            'mime_type' => 'video/mp4',
-            'url' => 'https://example.com/video_720p.mp4'
-        ]
-        // ... more URLs
-    ]
-]
+public function video(string $id): array
 ```
 
-#### Example Usage
+### Parameters
+|Parameter|Type|Required|Description|
+|---|---|---|---|
+|id|string|YES|IMDb video ID (e.g. "vi2051194393")|
 
+### Example Usage
 ```php
-$video = new Video();
-$result = $video->video('vi1234567');
-
-print_r($result);
+$video = new \Hooshid\ImdbScraper\Video();
+$result = $video->video("vi2051194393");
 ```
 
-This will return an array of video metadata:
+### Return Value
+|Key|Type|Description|
+|---|---|---|
+|id|string|Video ID|
+|playback_url|string|Full URL to watch the video on IMDb|
+|created_date|string\|null|Formatted creation date (YYYY-MM-DD HH:MM:SS)|
+|runtime_formatted|string\|null|Human-readable runtime (MM:SS)|
+|runtime_seconds|int\|null|Runtime in seconds|
+|video_aspect_ratio|float\|null|Video aspect ratio|
+|title|string\|null|Video title|
+|description|string\|null|Detailed video description|
+|content_type|string\|null|Type of video content (e.g. "Trailer")|
+|thumbnail|array\|null|Thumbnail image data|
+|thumbnail.url|string|Image URL|
+|thumbnail.width|int|Image width in pixels|
+|thumbnail.height|int|Image height in pixels|
+|primary_title|array|Associated movie/TV show information|
+|primary_title.id|string|IMDb title ID|
+|primary_title.title|string\|null|Title name|
+|primary_title.release_date|string\|null|Formatted release date (YYYY-MM-DD)|
+|primary_title.release_date_displayable|string\|null|Formatted release date (F j, YYYY)|
+|primary_title.year|int\|null|Release year|
+|primary_title.image|array\|null|Primary title image data|
+|primary_title.image.url|string|Image URL|
+|primary_title.image.width|int|Image width in pixels|
+|primary_title.image.height|int|Image height in pixels|
+|urls|array[]\|null|Array of direct video URLs|
+|urls[].quality|string|Video quality (e.g. "1080p", "SD")|
+|urls[].mime_type|string|Video format (e.g. "MP4", "M3U8")|
+|urls[].url|string|Direct video URL|
 
+### Example Return
 ```php
 [
-    'id' => 'vi1234567',
-    'type' => 'Trailer',
-    'title_id' => 'tt1234567',
-    'title' => 'Inception',
-    'video_title' => 'Inception Official Trailer',
-    'description' => 'A mind-bending thriller...',
-    'caption' => 'Inception Poster',
-    'thumbnail' => 'https://example.com/thumbnail.jpg',
-    'thumbnail_width' => 1920,
-    'thumbnail_height' => 1080,
-    'aspect_ratio' => '16:9',
-    'runtime' => '2:30',
-    'runtime_sec' => 150,
-    'created_date' => '2023-01-01',
-    'urls' => [
-        [
-            'quality' => '1080p',
-            'mime_type' => 'video/mp4',
-            'url' => 'https://example.com/video_1080p.mp4'
-        ],
-        [
-            'quality' => '720p',
-            'mime_type' => 'video/mp4',
-            'url' => 'https://example.com/video_720p.mp4'
+    "id" => "vi2051194393",
+    "playback_url" => "https://www.imdb.com/video/vi2051194393/",
+    "created_date" => "2020-08-22 05:38:42",
+    "runtime_formatted" => "3:10",
+    "runtime_seconds" => 190,
+    "video_aspect_ratio" => 1.777778,
+    "title" => "Final Trailer",
+    "description" => "Armed with only one word, Tenet, and fighting...",
+    "content_type" => "Trailer",
+    "thumbnail" => [
+        "url" => "https://m.media-amazon.com/images/M/MV5BZWM4MDJjNzMtYjk5Ni00MTJkLThlNjAtZDdjODhlNzU4ZTcwXkEyXkFqcGdeQWFybm8@._V1_.jpg",
+        "width" => 4754,
+        "height" => 3141
+    ],
+    "primary_title" => [
+        "id" => "tt6723592",
+        "title" => "Tenet",
+        "release_date" => "2020-09-03",
+        "release_date_displayable" => "September 3, 2020",
+        "year" => 2020,
+        "image" => [
+            "url" => "https://m.media-amazon.com/images/M/MV5BMTU0ZjZlYTUtYzIwMC00ZmQzLWEwZTAtZWFhMWIwYjMxY2I3XkEyXkFqcGc@._V1_.jpg",
+            "width" => 2000,
+            "height" => 3000
         ]
     ]
 ]
 ```
+
+### Error Handling
+- Returns empty array if:
+  - Video ID is empty
+  - No video found with the specified ID
+  - Invalid response structure from API
+
+## Notes
+- Video IDs typically start with "vi" followed by numbers
+- The playback_url provides a link to the video page on IMDb
+- Direct video URLs in the 'urls' array may have expiration timestamps
+- All date fields are returned in standardized formats
+- Image URLs are returned exactly as provided by IMDb
+- The primary_title object contains complete information about the associated movie/TV show
