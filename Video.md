@@ -91,7 +91,7 @@ $result = $video->video("vi2051194393");
   - No video found with the specified ID
   - Invalid response structure from API
 
-## Notes
+### Notes
 - Video IDs typically start with "vi" followed by numbers
 - The playback_url provides a link to the video page on IMDb
 - Direct video URLs in the 'urls' array may have expiration timestamps
