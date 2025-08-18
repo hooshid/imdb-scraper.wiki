@@ -1,7 +1,5 @@
 Welcome to the imdb-scraper wiki!
 
-Welcome to hooshid/imdb-scraper, a modern, robust, and developer-friendly PHP package designed to streamline your workflow with a focus on simplicity, performance, and reliability. Built for PHP 8 and above, this package offers a refreshing alternative to traditional solutions, prioritizing strong typing, clear error handling, and comprehensive documentation.
-
 ## Install
 This library scrapes imdb.com so changes their site can cause parts of this library to fail. You will probably need to update a few times a year. 
 
