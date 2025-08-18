@@ -1,5 +1,7 @@
 Welcome to the imdb-scraper wiki!
 
+Welcome to hooshid/imdb-scraper, a modern, robust, and developer-friendly PHP package designed to streamline your workflow with a focus on simplicity, performance, and reliability. Built for PHP 8 and above, this package offers a refreshing alternative to traditional solutions, prioritizing strong typing, clear error handling, and comprehensive documentation.
+
 ## Install
 This library scrapes imdb.com so changes their site can cause parts of this library to fail. You will probably need to update a few times a year. 
 
@@ -79,3 +81,24 @@ echo json_encode($person->full());
 
 ### Other examples
 just open the example folder, we put all examples and methods demo for you in there!
+
+## Why Choose Hooshid\ImdbScraper?
+
+Hooshid\ImdbScraper stands out from other packages by focusing on modern PHP practices and developer experience. Below is a list of key features and benefits that make it a superior choice:
+
+### Key Features and Benefits
+
+* Modern PHP 8+ Compatibility: Built exclusively for PHP 8 and later, leveraging the latest language features like strong typing, union types, and improved performance.
+* Strongly Typed Codebase: Every class, method, and parameter is strongly typed, ensuring type safety, reducing runtime errors, and improving code clarity for developers.
+* Exception-Based Error Handling: Returns meaningful exceptions for robust and predictable error handling, making debugging easier and more reliable compared to alternatives.
+* No Global Configuration: Say goodbye to rigid global configs! Hooshid\ImdbScraper allows flexible, per-method parameter passing, giving you full control without hidden state dependencies.
+* Lightweight and Focused: No unnecessary bloat like built-in loggers, caching, or image downloaders. This keeps the package lean, fast, and focused on its core functionality.
+* Consistent Data Output: Returns values exactly as they appear in the source (e.g., IMDb IDs like tt123456 remain unchanged), ensuring data integrity and consistency with external APIs.
+* Comprehensive Documentation: Every class and method is thoroughly documented, making it easy to understand and integrate the package into your projects.
+* Interactive Example UI: Includes a beautifully designed, user-friendly interface to test and explore the package’s features with real-world examples, helping you get started quickly.
+* Composer Compatibility: Seamlessly integrates with Composer for easy installation and dependency management, fitting perfectly into modern PHP workflows.
+* Well-Tested Codebase: Rigorously tested methods ensure reliability and stability, giving you confidence in production environments.
+
+### Why Hooshid\ImdbScraper Over Alternatives?
+
+Unlike other packages that rely on outdated PHP versions or include unnecessary features like loggers, caches, or image downloaders, Hooshid\ImdbScraper focuses on delivering a clean, modern, and efficient solution. By avoiding global configurations and embracing per-method parameters, it offers greater flexibility and transparency. The strongly typed codebase and exception-based error handling make it a joy to work with, while the comprehensive documentation and interactive UI lower the learning curve.
